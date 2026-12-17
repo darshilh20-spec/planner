@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4b0027"><title>Arshpreet’s Little World ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="auth" class="auth-screen">
+  <form id="pinForm" class="auth-card">
+    <div class="brand-mark">♡</div><h1>Arshpreet’s Little World</h1><p>A private little corner, just for her.</p>
+    <label for="pinInput">Enter your 4-digit PIN</label>
+    <input id="pinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••" required>
+    <button class="primary wide" type="submit">Unlock my little world ♡</button>
+    <small id="pinMessage" aria-live="polite"></small><div class="lock-note">🔒 Just for Arshpreet</div>
+  </form>
+</div>
+<div id="app" class="app-shell hidden">
+ <aside class="sidebar" id="sidebar">
+  <button class="close-nav" id="closeNav">×</button>
+  <div class="brand"><div class="bow">♡<span>🎀</span></div><div>Arshpreet’s<br>Little World ♡</div></div>
+  <div class="side-divider"><span></span>♥<span></span></div>
+  <nav id="nav">
+   <button class="active" data-page="Today">⌂ <span>Today</span></button>
+   <button data-page="Notes">▤ <span>Notes</span></button>
+   <button data-page="Wellness">❀ <span>Wellness</span></button>
+   <button data-page="Goals">◎ <span>Goals</span></button>
+   <button data-page="Habits">▥ <span>Habits</span></button>
+   <button data-page="Memories">▧ <span>Memories</span></button>
+   <button data-page="Settings">⚙ <span>Settings</span></button>
+  </nav>
+  <div class="side-flower">🌺</div><div class="side-footer">made with love ♡</div>
+ </aside>
+ <div class="scrim" id="scrim"></div>
+ <main class="main">
+  <header class="topbar">
+   <button class="menu-btn" id="menuBtn">☰</button>
+   <div><h1 id="pageTitle">Good morning, Arshpreet ♡</h1><p>☼ <span id="dateLabel"></span></p><p id="dailyQuote" class="daily-quote"></p></div>
+   <div class="top-actions"><button class="round" id="searchBtn" title="Search">⌕</button><div class="avatar">A</div><button class="round" id="logout" title="Sign out">↪</button></div>
+  </header>
+  <section id="todayPage">
+   <div class="top-grid">
+    <article class="card today-card">
+     <div class="card-heading"><div class="heading-icon">▦</div><div><h2>Today</h2><p>My plan for today ♡</p></div><div class="task-progress"><div class="progress-track"><span id="taskProgress"></span></div><b id="taskCount">0 of 0 done</b></div></div>
+     <div class="timeline" id="taskList"></div>
+     <form class="add-task" id="addTaskForm"><input id="newTask" placeholder="Add a little task…"><button class="mini-add">＋</button></form>
+    </article>
+    <div class="right-stack">
+     <article class="card wellbeing-card"><div class="card-heading"><div class="heading-icon">❀</div><div><h2>Wellbeing Score</h2><p>How you’re doing today ♡</p></div></div><div class="wellbeing-content"><div class="gauge" id="gauge"><div class="gauge-inner"><strong id="wellbeing">50</strong><span>/ 100</span></div></div><div class="wellbeing-copy">✧<p>You’re doing lovely.<br>A little progress still counts ♡</p></div></div></article>
+     <article class="card water-card"><div class="card-heading"><div class="heading-icon">♧</div><div><h2>Food & Water</h2><p>Stay nourished & hydrated ♡</p></div><button class="dots" id="waterMenu" type="button" aria-label="Water options">•••</button></div><div class="water-content"><div class="water-glass">🥛</div><div class="water-controls"><h3>♧ <span id="waterCount">0</span> of 10 glasses</h3><div class="progress-track"><span id="waterProgress"></span></div><div class="water-buttons"><button id="addGlass">＋ Glass</button><button id="addBottle">▣ + Bottle</button><button id="resetWater" type="button">↻ Reset</button></div></div></div></article>
+    </div>
+   </div>
+   <article class="card reminders-card" id="remindersCard">
+    <div class="card-heading"><div class="heading-icon">♡</div><div><h2>Important reminders</h2><p>Little things she doesn’t want to forget ♡</p></div></div>
+    <form id="reminderForm" class="reminder-form"><input id="reminderTitle" placeholder="Reminder title…" required><label class="due-label">Due date by <input id="reminderWhen" type="datetime-local" required></label><button class="primary">＋ Add reminder</button></form>
+    <div id="reminderList" class="reminder-list"></div>
+   </article>
+   <article class="card reminders-card" id="supplementsCard">
+    <div class="card-heading"><div class="heading-icon">✿</div><div><h2>Daily supplements</h2><p>Little things to take care of herself ♡</p></div></div>
+    <form id="supplementForm" class="reminder-form"><input id="supplementName" placeholder="Add supplement name…" required><button class="primary">＋ Add</button></form>
+    <div id="supplementList" class="reminder-list"></div>
+   </article>
+   <div class="bottom-grid">
+    <article class="card streak-card"><div class="card-heading"><div class="heading-icon">♨</div><div><h2>Habit Streak</h2><p>Keep the momentum going ♡</p></div></div><div class="streak-number"><span>🔥</span><strong id="streak">1 Day</strong></div><p class="center">Current Streak</p></article>
+    <article class="card weekly-card" id="weeklyHabitsCard"><div class="card-heading"><div class="heading-icon">▦</div><div><h2>Weekly Habits</h2><p>My habit tracker for this week ♡</p></div></div><div class="habit-table" id="habitTable"></div><form class="add-task" id="addHabitForm"><input id="newHabit" placeholder="Add a habit…"><button class="mini-add">＋</button></form></article>
+    <article class="card goals-card" id="goalsCard"><div class="card-heading"><div class="heading-icon">◎</div><div><h2>My Goals</h2><p>Progress on my goals ♡</p></div></div><div id="goalList"></div><form class="add-task" id="addGoalForm"><input id="newGoal" placeholder="Add a goal…"><button class="mini-add">＋</button></form></article>
+   </div>
+  </section>
+  <section id="otherPage" class="card page-card hidden"></section>
+  <footer class="footer">A little world made with love ♥ for Arshpreet</footer>
+ </main>
+</div>
+<script src="app.js"></script>
+</body></html>
